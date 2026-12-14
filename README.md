@@ -10,6 +10,8 @@
 > models are not independently validated, and there is no live regulatory
 > data feed. Outputs are exploratory estimates, not compliance advice.
 
+**Live demo:** https://chemgu-qfdnax9p34kvjcjjvecpui.streamlit.app/
+
 ## Overview
 
 Chemical compliance in electronics is usually reactive: a substance is
@@ -87,6 +89,10 @@ flowchart TD
 
 ## Quick start
 
+Run these commands from the repository root (the folder containing
+`requirements.txt`). Python 3.11 or 3.12 is recommended, since RDKit
+wheels are not available for every Python version.
+
 ```bash
 pip install -r requirements.txt
 streamlit run chem_guard/app.py
@@ -98,7 +104,7 @@ Then open the local address Streamlit prints (usually
 Run the tests with:
 
 ```bash
-python -m unittest chem_guard/test_chem.py
+python -m unittest chem_guard.test_chem
 ```
 
 ## Project structure
