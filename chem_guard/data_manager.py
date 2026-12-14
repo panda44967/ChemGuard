@@ -370,7 +370,7 @@ REGULATORY_LIFECYCLE_DB = {
     "7439-92-1": {
         "substance_name": "Lead / Pb (CAS: 7439-92-1)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 1998,
         "current_stage_entered_year": 2006,
         "expected_restriction_year": 2006,
@@ -389,7 +389,7 @@ REGULATORY_LIFECYCLE_DB = {
     "7440-43-9": {
         "substance_name": "Cadmium / Cd (CAS: 7440-43-9)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 1998,
         "current_stage_entered_year": 2006,
         "expected_restriction_year": 2006,
@@ -408,7 +408,7 @@ REGULATORY_LIFECYCLE_DB = {
     "7439-97-6": {
         "substance_name": "Mercury / Hg (CAS: 7439-97-6)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 1998,
         "current_stage_entered_year": 2006,
         "expected_restriction_year": 2006,
@@ -429,7 +429,7 @@ REGULATORY_LIFECYCLE_DB = {
     "117-81-7": {
         "substance_name": "DEHP (CAS: 117-81-7)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2008,
         "current_stage_entered_year": 2019,
         "expected_restriction_year": 2019,
@@ -448,7 +448,7 @@ REGULATORY_LIFECYCLE_DB = {
     "84-74-2": {
         "substance_name": "DBP (CAS: 84-74-2)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2008,
         "current_stage_entered_year": 2019,
         "expected_restriction_year": 2019,
@@ -467,7 +467,7 @@ REGULATORY_LIFECYCLE_DB = {
     "85-68-7": {
         "substance_name": "BBP (CAS: 85-68-7)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2008,
         "current_stage_entered_year": 2019,
         "expected_restriction_year": 2019,
@@ -486,7 +486,7 @@ REGULATORY_LIFECYCLE_DB = {
     "84-69-5": {
         "substance_name": "DIBP (CAS: 84-69-5)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2009,
         "current_stage_entered_year": 2019,
         "expected_restriction_year": 2019,
@@ -507,7 +507,7 @@ REGULATORY_LIFECYCLE_DB = {
     "1163-19-5": {
         "substance_name": "DecaBDE (CAS: 1163-19-5)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2004,
         "current_stage_entered_year": 2019,
         "expected_restriction_year": 2019,
@@ -526,7 +526,7 @@ REGULATORY_LIFECYCLE_DB = {
     "32534-81-9": {
         "substance_name": "PentaBDE (CAS: 32534-81-9)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2001,
         "current_stage_entered_year": 2004,
         "expected_restriction_year": 2004,
@@ -545,7 +545,7 @@ REGULATORY_LIFECYCLE_DB = {
     "25637-99-4": {
         "substance_name": "HBCDD (CAS: 25637-99-4)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2008,
         "current_stage_entered_year": 2014,
         "expected_restriction_year": 2014,
@@ -564,7 +564,7 @@ REGULATORY_LIFECYCLE_DB = {
     "79-94-7": {
         "substance_name": "TBBPA (CAS: 79-94-7)",
         "current_stage": 2,
-        "stage_name": "公眾諮詢階段",
+        "stage_name": "Public consultation",
         "first_flagged_year": 2020,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2028,
@@ -585,7 +585,7 @@ REGULATORY_LIFECYCLE_DB = {
     "335-67-1": {
         "substance_name": "PFOA (CAS: 335-67-1)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2006,
         "current_stage_entered_year": 2020,
         "expected_restriction_year": 2020,
@@ -604,7 +604,7 @@ REGULATORY_LIFECYCLE_DB = {
     "1763-23-1": {
         "substance_name": "PFOS (CAS: 1763-23-1)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2002,
         "current_stage_entered_year": 2009,
         "expected_restriction_year": 2009,
@@ -623,7 +623,7 @@ REGULATORY_LIFECYCLE_DB = {
     "355-46-4": {
         "substance_name": "PFHxS (CAS: 355-46-4)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2017,
         "current_stage_entered_year": 2022,
         "expected_restriction_year": 2022,
@@ -642,7 +642,7 @@ REGULATORY_LIFECYCLE_DB = {
     "13252-13-6": {
         "substance_name": "HFPO-DA / GenX (CAS: 13252-13-6)",
         "current_stage": 2,
-        "stage_name": "公眾諮詢階段",
+        "stage_name": "Public consultation",
         "first_flagged_year": 2019,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2027,
@@ -661,7 +661,7 @@ REGULATORY_LIFECYCLE_DB = {
     "375-73-5": {
         "substance_name": "PFBS (CAS: 375-73-5)",
         "current_stage": 2,
-        "stage_name": "公眾諮詢階段",
+        "stage_name": "Public consultation",
         "first_flagged_year": 2019,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2027,
@@ -680,7 +680,7 @@ REGULATORY_LIFECYCLE_DB = {
     "307-24-4": {
         "substance_name": "PFHxA (CAS: 307-24-4)",
         "current_stage": 2,
-        "stage_name": "公眾諮詢階段",
+        "stage_name": "Public consultation",
         "first_flagged_year": 2020,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2027,
@@ -699,7 +699,7 @@ REGULATORY_LIFECYCLE_DB = {
     "647-42-7": {
         "substance_name": "6:2 FTOH (CAS: 647-42-7)",
         "current_stage": 1,
-        "stage_name": "提名/鑑別階段",
+        "stage_name": "Nomination / identification",
         "first_flagged_year": 2021,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2028,
@@ -718,7 +718,7 @@ REGULATORY_LIFECYCLE_DB = {
     "375-22-4": {
         "substance_name": "PFBA (CAS: 375-22-4)",
         "current_stage": 1,
-        "stage_name": "提名/鑑別階段",
+        "stage_name": "Nomination / identification",
         "first_flagged_year": 2022,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2028,
@@ -737,7 +737,7 @@ REGULATORY_LIFECYCLE_DB = {
     "2706-90-3": {
         "substance_name": "PFPeA (CAS: 2706-90-3)",
         "current_stage": 1,
-        "stage_name": "提名/鑑別階段",
+        "stage_name": "Nomination / identification",
         "first_flagged_year": 2022,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2028,
@@ -758,7 +758,7 @@ REGULATORY_LIFECYCLE_DB = {
     "85535-84-8": {
         "substance_name": "SCCP (CAS: 85535-84-8)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2008,
         "current_stage_entered_year": 2017,
         "expected_restriction_year": 2017,
@@ -777,7 +777,7 @@ REGULATORY_LIFECYCLE_DB = {
     "85681-73-8": {
         "substance_name": "MCCP (CAS: 85681-73-8)",
         "current_stage": 2,
-        "stage_name": "公眾諮詢階段",
+        "stage_name": "Public consultation",
         "first_flagged_year": 2021,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2028,
@@ -798,7 +798,7 @@ REGULATORY_LIFECYCLE_DB = {
     "80-05-7": {
         "substance_name": "BPA (CAS: 80-05-7)",
         "current_stage": 4,
-        "stage_name": "草案法規/過渡期",
+        "stage_name": "Draft regulation / transition",
         "first_flagged_year": 2011,
         "current_stage_entered_year": 2020,
         "expected_restriction_year": 2025,
@@ -818,7 +818,7 @@ REGULATORY_LIFECYCLE_DB = {
     "541-02-6": {
         "substance_name": "D5 (CAS: 541-02-6)",
         "current_stage": 4,
-        "stage_name": "草案法規/過渡期",
+        "stage_name": "Draft regulation / transition",
         "first_flagged_year": 2015,
         "current_stage_entered_year": 2018,
         "expected_restriction_year": 2026,
@@ -837,7 +837,7 @@ REGULATORY_LIFECYCLE_DB = {
     "556-67-2": {
         "substance_name": "D4 (CAS: 556-67-2)",
         "current_stage": 4,
-        "stage_name": "草案法規/過渡期",
+        "stage_name": "Draft regulation / transition",
         "first_flagged_year": 2015,
         "current_stage_entered_year": 2018,
         "expected_restriction_year": 2026,
@@ -856,7 +856,7 @@ REGULATORY_LIFECYCLE_DB = {
     "1327-53-3": {
         "substance_name": "Diarsenic trioxide / As₂O₃ (CAS: 1327-53-3)",
         "current_stage": 4,
-        "stage_name": "草案法規/過渡期",
+        "stage_name": "Draft regulation / transition",
         "first_flagged_year": 2010,
         "current_stage_entered_year": 2015,
         "expected_restriction_year": 2026,
@@ -875,7 +875,7 @@ REGULATORY_LIFECYCLE_DB = {
     "1333-82-0": {
         "substance_name": "Chromium trioxide / CrO₃ (CAS: 1333-82-0)",
         "current_stage": 4,
-        "stage_name": "草案法規/過渡期",
+        "stage_name": "Draft regulation / transition",
         "first_flagged_year": 2010,
         "current_stage_entered_year": 2017,
         "expected_restriction_year": 2024,
@@ -895,7 +895,7 @@ REGULATORY_LIFECYCLE_DB = {
     "7646-79-9": {
         "substance_name": "Cobalt dichloride / CoCl₂ (CAS: 7646-79-9)",
         "current_stage": 3,
-        "stage_name": "委員會意見階段",
+        "stage_name": "Committee opinion",
         "first_flagged_year": 2010,
         "current_stage_entered_year": 2020,
         "expected_restriction_year": 2027,
@@ -914,7 +914,7 @@ REGULATORY_LIFECYCLE_DB = {
     "1303-86-2": {
         "substance_name": "Diboron trioxide / B₂O₃ (CAS: 1303-86-2)",
         "current_stage": 2,
-        "stage_name": "公眾諮詢階段",
+        "stage_name": "Public consultation",
         "first_flagged_year": 2015,
         "current_stage_entered_year": 2022,
         "expected_restriction_year": 2029,
@@ -933,7 +933,7 @@ REGULATORY_LIFECYCLE_DB = {
     "10043-35-3": {
         "substance_name": "Boric acid (CAS: 10043-35-3)",
         "current_stage": 3,
-        "stage_name": "委員會意見階段",
+        "stage_name": "Committee opinion",
         "first_flagged_year": 2010,
         "current_stage_entered_year": 2019,
         "expected_restriction_year": 2027,
@@ -954,7 +954,7 @@ REGULATORY_LIFECYCLE_DB = {
     "375-95-1": {
         "substance_name": "PFNA (CAS: 375-95-1)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2012,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2023,
@@ -973,7 +973,7 @@ REGULATORY_LIFECYCLE_DB = {
     "335-76-2": {
         "substance_name": "PFDA (CAS: 335-76-2)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2012,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2023,
@@ -992,7 +992,7 @@ REGULATORY_LIFECYCLE_DB = {
     "2058-94-8": {
         "substance_name": "PFUnDA (CAS: 2058-94-8)",
         "current_stage": 5,
-        "stage_name": "完全受限",
+        "stage_name": "Fully restricted",
         "first_flagged_year": 2012,
         "current_stage_entered_year": 2023,
         "expected_restriction_year": 2023,
@@ -1018,44 +1018,44 @@ REGULATORY_LIFECYCLE_DB = {
 # =============================================================================
 EPEAT_CRITERIA_DB = {
     "Halogenated Flame Retardants": {
-        "bronze_requirement": "符合RoHS限值（PBB/PBDE < 0.1 wt%）。須揭露外殼中是否含鹵素阻燃劑。",
-        "silver_requirement": "外殼與機構件須不含鹵素阻燃劑（Cl < 900 ppm, Br < 900 ppm）。PCB基板豁免。",
-        "gold_requirement": "全產品（含PCB）不含鹵素阻燃劑。須使用符合IEC 61249-2-21無鹵標準之PCB。",
+        "bronze_requirement": "Meets RoHS limits (PBB/PBDE < 0.1 wt%). Disclose whether the enclosure contains halogenated flame retardants.",
+        "silver_requirement": "Enclosure and mechanical parts must not contain halogenated flame retardants (Cl < 900 ppm, Br < 900 ppm). PCB substrate exempt.",
+        "gold_requirement": "Whole product (incl. PCB) free of halogenated flame retardants; PCB must meet IEC 61249-2-21 halogen-free standard.",
         "ieee_standard": "IEEE 1680.1 / 1680.2",
         "effective_year": 2024,
     },
     "PVC/Vinyl": {
-        "bronze_requirement": "須揭露產品中PVC使用情況。",
-        "silver_requirement": "外部線材與大型塑件（>25g）不含PVC。須列出所有PVC使用部位。",
-        "gold_requirement": "全產品不含PVC（包含內部線材、標籤、包裝）。",
+        "bronze_requirement": "Disclose PVC use in the product.",
+        "silver_requirement": "External cables and large plastic parts (>25 g) PVC-free. List all PVC locations.",
+        "gold_requirement": "Whole product PVC-free (including internal cables, labels, packaging).",
         "ieee_standard": "IEEE 1680.1",
         "effective_year": 2024,
     },
     "PFAS": {
-        "bronze_requirement": "須揭露產品中PFAS使用情況（含潤滑劑、塗層、密封膠等）。",
-        "silver_requirement": "外殼表面處理不得使用PFAS。須提供PFAS使用清單。制訂PFAS淘汰時程表。",
-        "gold_requirement": "全產品不含故意添加之PFAS。製程用PFAS須有替代規劃並限期退場。",
+        "bronze_requirement": "Disclose PFAS use in the product (lubricants, coatings, sealants, etc.).",
+        "silver_requirement": "No PFAS in enclosure surface treatments. Provide a PFAS use list and phase-out schedule.",
+        "gold_requirement": "No intentionally added PFAS in the whole product; process PFAS needs a substitution plan with a phase-out deadline.",
         "ieee_standard": "IEEE 1680.1 (2024 Revision) / EPEAT Climate+",
         "effective_year": 2024,
     },
     "Phthalate Plasticizers": {
-        "bronze_requirement": "符合RoHS限值（DEHP/BBP/DBP/DIBP各 < 0.1 wt%）。",
-        "silver_requirement": "RoHS合規 + 外部線材與握把部件不含任何鄰苯二甲酸酯。",
-        "gold_requirement": "全產品不含鄰苯二甲酸酯可塑劑，改用DOTP/DINCH/ATBC等替代品。",
+        "bronze_requirement": "Meets RoHS limits (DEHP/BBP/DBP/DIBP each < 0.1 wt%).",
+        "silver_requirement": "RoHS compliant + external cables and grip parts free of all phthalates.",
+        "gold_requirement": "Whole product free of phthalate plasticizers; use DOTP/DINCH/ATBC or similar substitutes.",
         "ieee_standard": "IEEE 1680.1",
         "effective_year": 2024,
     },
     "Heavy Metals": {
-        "bronze_requirement": "符合RoHS限值（Pb<0.1%, Cd<0.01%, Hg<0.1%, Cr6+<0.1%）。",
-        "silver_requirement": "RoHS合規 + 電池不含鎘與汞。焊料100%無鉛。限制鈹銅合金使用。",
-        "gold_requirement": "超越RoHS — 鉛焊料零使用（無豁免請求）。不含砷/銻化合物。鈹銅替代為磷青銅。",
+        "bronze_requirement": "Meets RoHS limits (Pb <0.1%, Cd <0.01%, Hg <0.1%, Cr6+ <0.1%).",
+        "silver_requirement": "RoHS compliant + battery free of cadmium and mercury; 100% lead-free solder; restricted beryllium-copper use.",
+        "gold_requirement": "Beyond RoHS: zero lead solder (no exemption requests), no arsenic/antimony compounds, phosphor bronze instead of beryllium copper.",
         "ieee_standard": "IEEE 1680.1 / 1680.2 / 1680.3",
         "effective_year": 2024,
     },
     "Beryllium": {
-        "bronze_requirement": "須揭露產品中鈹及鈹合金使用情況。",
-        "silver_requirement": "禁止在外殼與使用者接觸面使用鈹合金。連接器鈹銅須標示。",
-        "gold_requirement": "全產品不含鈹及鈹合金。連接器改用磷青銅或鈦銅合金替代。",
+        "bronze_requirement": "Disclose beryllium and beryllium-alloy use in the product.",
+        "silver_requirement": "No beryllium alloys in enclosure or user-contact surfaces; label beryllium-copper connectors.",
+        "gold_requirement": "Whole product free of beryllium and beryllium alloys; connectors use phosphor bronze or titanium copper instead.",
         "ieee_standard": "IEEE 1680.1",
         "effective_year": 2024,
     },
@@ -1400,23 +1400,23 @@ def get_substance_display_name(cas: str) -> str:
 
 
 def get_lifecycle_stage_name(stage: int) -> str:
-    """將法規生命週期階段編號轉換為繁體中文名稱。
+    """Convert a regulatory lifecycle stage number to its English name.
 
     Args:
-        stage: 0-5 的整數階段編號
+        stage: integer stage number, 0-5
 
     Returns:
-        str: 繁體中文階段名稱
+        str: English stage name
     """
     stage_names = {
-        0: "未列管",
-        1: "提名/鑑別階段",
-        2: "公眾諮詢階段",
-        3: "委員會意見階段",
-        4: "草案法規/過渡期",
-        5: "完全受限",
+        0: "Not listed",
+        1: "Nomination / identification",
+        2: "Public consultation",
+        3: "Committee opinion",
+        4: "Draft regulation / transition",
+        5: "Fully restricted",
     }
-    return stage_names.get(stage, "未知階段")
+    return stage_names.get(stage, "Unknown stage")
 
 
 def get_cas_to_name_mapping() -> dict:

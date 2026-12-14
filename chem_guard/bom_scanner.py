@@ -216,16 +216,16 @@ def audit_bom_table(bom_df: pd.DataFrame, classifier: RegulatoryRiskClassifier) 
         # REACH SVHC / RoHS 一般門檻 0.1 wt% (1000 ppm)；鎘 (Cd) 為 0.01 wt%
         threshold = 0.01 if cas == "7440-43-9" else 0.1
         if is_known_restricted and wt >= threshold:
-            audit_status = "NON-COMPLIANT (超標違規)"
+            audit_status = "NON-COMPLIANT (above threshold)"
             status_color = "red"
         elif is_known_restricted and wt < threshold:
-            audit_status = "WARNING (低於門檻，仍有法規風險)"
+            audit_status = "WARNING (below threshold, regulatory risk remains)"
             status_color = "orange"
         elif ml_risk_score >= 70:
-            audit_status = "AI PREDICTED HIGH RISK (潛在未來列管)"
+            audit_status = "AI PREDICTED HIGH RISK (potential future restriction)"
             status_color = "purple"
         else:
-            audit_status = "COMPLIANT (符合綠色規範)"
+            audit_status = "COMPLIANT (meets green criteria)"
             status_color = "green"
 
         # --- 確保 Substance_Name 包含 CAS 編號 ---
@@ -403,11 +403,11 @@ def simulate_bom_horizon(
                 transition_label = f"{prev}→{status}"
                 # 建議行動
                 if status == "red":
-                    action = "立即啟動替代材料驗證，通知供應鏈停用"
+                    action = "Start substitute-material qualification immediately; notify supply chain to phase out"
                 elif status == "yellow":
-                    action = "啟動替代料評估，納入下季採購計畫"
+                    action = "Start substitute evaluation; include in next-quarter procurement planning"
                 else:
-                    action = "持續監控法規動態"
+                    action = "Keep monitoring regulatory developments"
 
                 critical_transitions.append({
                     "year": year,
@@ -438,13 +438,13 @@ def simulate_bom_horizon(
             budget_alerts.append({
                 "year": year,
                 "affected_parts": len(escalations),
-                "estimated_impact": "需編列替代料驗證預算",
+                "estimated_impact": "Budget needed for substitute qualification",
             })
         elif len(escalations) == 1:
             budget_alerts.append({
                 "year": year,
                 "affected_parts": 1,
-                "estimated_impact": "建議預留小額驗證經費",
+                "estimated_impact": "Consider reserving a small qualification budget",
             })
 
     return {
@@ -505,7 +505,7 @@ def create_annual_decision_matrix(
 
         # --- 法規階段與預估年限 ---
         lifecycle_info = lifecycle_db.get(cas, {})
-        current_stage = lifecycle_info.get("current_stage", "未知")
+        current_stage = lifecycle_info.get("current_stage", "unknown")
         expected_restriction_year = lifecycle_info.get("expected_restriction_year", None)
 
         # 以 ML 預測器補充
@@ -539,28 +539,28 @@ def create_annual_decision_matrix(
 
         # --- 風險分級與建議 ---
         if is_restricted or (years_estimate is not None and years_estimate <= 0):
-            risk_level = "🔴 已限用"
-            procurement_action = "立即停止採購，切換至合規替代料"
-            rd_action = "緊急啟動替代材料驗證與可靠度測試"
+            risk_level = "🔴 Restricted"
+            procurement_action = "Stop purchasing; switch to a compliant substitute"
+            rd_action = "Urgently start substitute qualification and reliability testing"
             priority = 1
         elif (years_estimate is not None and years_estimate <= 2) or risk_score >= 0.70:
-            risk_level = "🟠 高風險"
-            procurement_action = "啟動備選供應商評估，準備切換方案"
-            rd_action = "加速替代料研發驗證，建立測試報告"
+            risk_level = "🟠 High risk"
+            procurement_action = "Start alternate-supplier evaluation; prepare a switch plan"
+            rd_action = "Accelerate substitute R&D validation and test reporting"
             priority = 2
         elif (years_estimate is not None and years_estimate <= 5) or risk_score >= 0.40:
-            risk_level = "🟡 中風險"
-            procurement_action = "持續監控法規動態，評估庫存策略"
-            rd_action = "列入研發替代路線圖，啟動可行性評估"
+            risk_level = "🟡 Medium risk"
+            procurement_action = "Monitor regulation; review inventory strategy"
+            rd_action = "Add to R&D substitution roadmap; start feasibility assessment"
             priority = 3
         else:
-            risk_level = "🟢 低風險"
-            procurement_action = "維持現有供應鏈，例行合規檢查"
-            rd_action = "持續關注法規公告，無需立即行動"
+            risk_level = "🟢 Low risk"
+            procurement_action = "Keep current supply chain; routine compliance checks"
+            rd_action = "Follow regulatory announcements; no immediate action"
             priority = 4
 
         # 顯示預估年限（若無資料則標示 N/A）
-        years_display = f"{years_estimate} 年" if years_estimate is not None else "N/A（持續監控）"
+        years_display = f"{years_estimate} years" if years_estimate is not None else "N/A (keep monitoring)"
 
         rows.append({
             "CAS_No": cas,

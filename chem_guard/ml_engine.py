@@ -89,27 +89,27 @@ class RegulatoryRiskClassifier:
             prob = float(self.model.predict_proba(X_test)[0][1])
 
         if prob >= 0.70:
-            risk_level = "High Risk (高風險 - 極可能被禁限用)"
+            risk_level = "High Risk (likely to face restriction)"
             color = "#ef4444"
         elif prob >= 0.40:
-            risk_level = "Medium Risk (中風險 - 需持續監控/SVHC候選)"
+            risk_level = "Medium Risk (monitor / possible SVHC candidate)"
             color = "#f59e0b"
         else:
-            risk_level = "Low Risk (低風險 - 符合綠色環保規範)"
+            risk_level = "Low Risk (meets green criteria in seed data)"
             color = "#10b981"
 
         # 根據分子特徵產生風險標記說明
         risk_flags = []
         if feats["NumFluorine"] >= 3:
-            risk_flags.append(f"包含 {int(feats['NumFluorine'])} 個氟原子：具備 PFAS 永久化學品特徵，歐盟/美國全面審查中。")
+            risk_flags.append(f"Contains {int(feats['NumFluorine'])} fluorine atoms: PFAS forever-chemical characteristics, under EU/US review.")
         if feats["NumHalogens"] >= 3 and feats["NumFluorine"] == 0:
-            risk_flags.append(f"包含 {int(feats['NumHalogens'])} 個鹵素原子 (Br/Cl)：具備高持久性鹵化阻燃劑特徵 (RoHS/POPs 疑慮)。")
+            risk_flags.append(f"Contains {int(feats['NumHalogens'])} halogen atoms (Br/Cl): persistent halogenated flame-retardant characteristics (RoHS/POPs concern).")
         if feats["LogP"] >= 4.5:
-            risk_flags.append(f"高脂溶性 (LogP = {feats['LogP']:.2f} >= 4.5)：高生物累積性 (Bioaccumulation) 指標。")
+            risk_flags.append(f"High lipophilicity (LogP = {feats['LogP']:.2f} >= 4.5): bioaccumulation indicator.")
         if feats["NumAromaticRings"] >= 2:
-            risk_flags.append("含有多芳香環結構：潛在內分泌干擾素或持久性環境荷爾蒙風險。")
+            risk_flags.append("Multiple aromatic rings: potential endocrine-disruptor or persistent environmental hormone risk.")
         if not risk_flags:
-            risk_flags.append("分子結構性質符合一般安全化學品基準，無長鏈全氟或多溴取代基。")
+            risk_flags.append("Molecular properties meet general safer-chemical criteria; no long-chain perfluoro or polybromo substituents.")
 
         return {
             "risk_score": prob,
@@ -156,10 +156,10 @@ class TimeToRestrictionPredictor:
     """
     
     HORIZON_LABELS = {
-        0: {"label": "緊迫 (< 1 年)", "en": "Imminent", "color": "#dc2626", "action": "立即凍結新案使用，啟動替代料 ECN"},
-        1: {"label": "高危 (1~2 年)", "en": "High Risk", "color": "#ea580c", "action": "啟動第二料源 (2nd Source) 驗證與打樣測試"},
-        2: {"label": "中程觀察 (3~5 年)", "en": "Medium Term", "color": "#ca8a04", "action": "持續監控法規動態，參與公聽會表達意見"},
-        3: {"label": "長期安全 (> 5 年)", "en": "Long Term Safe", "color": "#16a34a", "action": "安全使用區間，正常採購與年度議價"},
+        0: {"label": "Imminent (<1 yr)", "en": "Imminent", "color": "#dc2626", "action": "Freeze use in new designs; start substitute-material ECN"},
+        1: {"label": "High (1-2 yrs)", "en": "High Risk", "color": "#ea580c", "action": "Start second-source qualification and sample testing"},
+        2: {"label": "Medium (3-5 yrs)", "en": "Medium Term", "color": "#ca8a04", "action": "Monitor regulatory developments; follow consultations"},
+        3: {"label": "Long-term (>5 yrs)", "en": "Long Term Safe", "color": "#16a34a", "action": "Lower-risk window; normal procurement"},
     }
     
     def __init__(self):
@@ -302,8 +302,8 @@ class TimeToRestrictionPredictor:
                 "confidence": 0.25,
                 "probabilities": {0: 0.25, 1: 0.25, 2: 0.25, 3: 0.25},
                 "action_zh": self.HORIZON_LABELS[2]["action"],
-                "procurement_action_zh": "模型尚未訓練，請先載入法規生命週期資料庫。",
-                "rd_action_zh": "模型尚未訓練。",
+                "procurement_action_zh": "Model not trained yet; load the regulatory lifecycle database first.",
+                "rd_action_zh": "Model not trained yet.",
             }
         
         # 分類預測 (Classification prediction)
@@ -326,16 +326,16 @@ class TimeToRestrictionPredictor:
         label_info = self.HORIZON_LABELS.get(horizon_class, self.HORIZON_LABELS[2])
         
         procurement_actions = {
-            0: "⛔ 立即停止簽訂長約。清查現有庫存，啟動向供應商索取退場協議。不得新增採購訂單。",
-            1: "⚠️ 要求供應商提供綠色合格證明 (EPEAT Silver/Gold 合規)。評估替代料報價溢價，啟動 2nd Source 驗證。",
-            2: "📋 正常採購，但須要求供應商揭露 FMD 全成分。追蹤法規進程，預備替代品清單。",
-            3: "✅ 安心進行年度大宗物料合約議價。維持標準採購流程。",
+            0: "⛔ Stop signing long-term contracts. Check inventory and discuss exit arrangements with suppliers. No new purchase orders (exploratory note).",
+            1: "⚠️ Ask suppliers for green-compliance evidence (EPEAT Silver/Gold). Assess substitute price premiums and start second-source qualification.",
+            2: "📋 Normal procurement, but require full material disclosure (FMD) from suppliers. Track regulation and prepare a substitute list.",
+            3: "✅ Annual bulk-material contract negotiation can proceed. Keep standard procurement process.",
         }
         rd_actions = {
-            0: "🔧 立即啟動 ECN (工程變更通知) 更換替代料。禁止導入下一代新機種設計。",
-            1: "🧪 進行替代料電氣/機械/可靠度打樣測試 (Reliability Test)。預備替代 BOM 清單。",
-            2: "🔍 持續追蹤替代材料成熟度。若無替代品，提供技術數據支援公會爭取豁免展延。",
-            3: "✅ 維持常規設計即可。無需進行材料變更。",
+            0: "🔧 Start an ECN (engineering change notice) to switch substitutes. Do not design into next-generation models.",
+            1: "🧪 Run electrical/mechanical/reliability sample tests on substitutes. Prepare an alternative BOM.",
+            2: "🔍 Track substitute maturity. If none exists, provide technical data supporting industry derogation requests.",
+            3: "✅ Keep the current design; no material change needed.",
         }
         
         return {

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-ChemGuard-AI 2.0: 電子產品化學法規生命週期探索性估計原型（prototype in development）
-Electronics Chemical Regulatory Lifecycle Prediction & Strategic Procurement Platform
+ChemGuard-AI 2.0: Electronics chemical-regulation lifecycle exploratory-estimate prototype (prototype in development)
+Electronics Chemical Regulatory Lifecycle Exploratory Estimates
 Streamlit Web Application
 """
 import sys
@@ -78,7 +78,7 @@ except ImportError:
 
 # Page configuration
 st.set_page_config(
-    page_title="ChemGuard-AI 2.0 電子化學法規探索性估計原型",
+    page_title="ChemGuard-AI 2.0 Chemical Regulation Exploratory Estimate Prototype",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -110,27 +110,29 @@ epeat_scorer = get_epeat_scorer()
 # Sidebar Navigation
 # =============================================================================
 st.sidebar.title("🛡️ ChemGuard-AI 2.0")
-st.sidebar.caption("電子化學法規生命週期探索性估計（prototype）")
+st.sidebar.caption("Chemical-regulation lifecycle exploratory estimates (prototype)")
 
 menu = st.sidebar.radio(
-    "功能導覽模組",
+    "Modules",
     [
-        "🌐 全球法規情報與公聽會雷達",
-        "⏳ 物質禁限用時程探索性估計",
-        "🔥 REACH 熱門議題：PFAS 管制專區",
-        "🏆 EPEAT 綠色標準與採購衝擊預警",
-        "📋 整機 BOM 審查與未來 5 年時空模擬",
-        "🌱 綠色環保低風險替代品推薦",
-        "📊 模型特徵與系統技術架構"
+        "🌐 Regulatory Intelligence Radar",
+        "⏳ Time-to-Restriction Estimate",
+        "🔥 PFAS Regulatory Universe",
+        "🏆 EPEAT Standards & Impact",
+        "📋 BOM Audit & 5-Year Simulation",
+        "🌱 Green Alternatives",
+        "📊 Model Features & Architecture"
     ]
 )
 
 st.sidebar.divider()
 st.sidebar.markdown("""
-**🎯 工程師決策價值主張**：
-- **前瞻預警**：結合公聽會、替代品成熟度與 EPEAT，預估物質預計多久被禁限用。
-- **避免措手不及**：從被動應付 RoHS/REACH，轉為主動引導採購提前驗證 2nd Source。
-- **全物質 CAS No 溯源**：每一項化學物料皆清楚對齊 CAS 編號，徹底消除混淆。
+**🎯 What this prototype explores**:
+- **Early signals**: combines public consultations, substitute maturity, and EPEAT status to estimate how soon a substance may face restriction.
+- **Planning ahead**: a coursework exploration of moving from reactive RoHS/REACH compliance toward earlier second-source qualification.
+- **CAS-number traceability**: every substance is keyed to its CAS number to avoid confusion between similar substances.
+
+*Prototype in development; exploratory estimates, not independently validated and not compliance advice.*
 """)
 
 # Current Year baseline
@@ -138,117 +140,117 @@ CURRENT_YEAR = datetime.datetime.now().year
 
 
 # =============================================================================
-# MODULE 1: 全球法規情報與公聽會雷達
+# MODULE 1: Regulatory Intelligence Radar
 # =============================================================================
-if menu == "🌐 全球法規情報與公聽會雷達":
-    st.header("🌐 全球電子化學法規情報與公聽會雷達 (Regulatory Intelligence Radar)")
+if menu == "🌐 Regulatory Intelligence Radar":
+    st.header("🌐 Global Electronics Chemical Regulation Radar (Regulatory Intelligence Radar)")
     st.write(
-        "追蹤歐盟 ECHA、RoHS 諮詢（Oeko-Institut）及美國 EPA TSCA 正在進行的利害關係人公開諮詢（公聽會）。"
-        "掌握企業發聲窗口與產業界抗辯進展，提前 3~7 年掌握潛在禁限用風向。"
+        "Tracks ongoing stakeholder consultations under EU ECHA, RoHS reviews (Oeko-Institut), and US EPA TSCA. "
+        "Seed-data summary of consultation windows and industry responses, used to explore potential restriction signals 3-7 years ahead."
     )
 
     # KPI Summary Cards
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("進行中法規公聽諮詢案", "4 案", "包含 PFAS 萬種案")
-    k2.metric("受審查化學物質總量", "10,000+ 種", "含全氟/多氟化合物")
-    k3.metric("提案至全面禁用平均歷時", "5.4 年", "具備前瞻預警空間")
-    k4.metric("EPEAT Gold 提前限制項目", "18 類物質", "EPEAT 準則較歐盟法規提前")
+    k1.metric("Active regulatory consultations", "4 cases", "Incl. universal PFAS proposal")
+    k2.metric("Substances under review", "10,000+", "Incl. per-/polyfluoroalkyl substances")
+    k3.metric("Avg. proposal-to-ban timeline", "5.4 years", "Early-signal window in seed data")
+    k4.metric("Substances EPEAT Gold restricts early", "18 categories", "EPEAT criteria ahead of EU rules")
 
     st.divider()
 
-    st.subheader("📢 進行中重大法規公聽會與企業發聲情報 (Active Regulatory Consultations)")
+    st.subheader("📢 Major Active Consultations & Industry Responses")
 
     consultation_cases = [
         {
-            "法規體系": "歐盟 REACH",
-            "案件名稱": "萬種 PFAS 通用全面限制提案 (Universal PFAS Restriction Dossier)",
-            "主導機構": "ECHA (德國、荷蘭、丹麥、瑞典、挪威 5 國聯合提出)",
-            "當前階段": "RAC & SEAC 委員會審查評估階段（公聽會收到 5,600+ 份產業界意見書）",
-            "涉及關鍵物料": "PTFE (高頻絕緣/5G傳輸)、PVDF (鋰電池黏結劑)、Fluorinert (浸沒式冷卻液)、氟橡膠 (FKM)",
-            "業界抗辯焦點": "半導體製程與高速高頻傳輸尚無同等介電特性之無氟替代品，強烈爭取 12 年長期豁免期",
-            "預期禁限用時間": "2026-2027 正式立法；消費電子防污塗層預計 18 個月過渡期，半導體可能獲 12 年豁免",
-            "狀態燈號": "🚨 關鍵博弈期"
+            "framework": "EU REACH",
+            "case_name": "Universal PFAS Restriction Proposal (Universal PFAS Restriction Dossier)",
+            "lead_body": "ECHA (joint proposal by Germany, Netherlands, Denmark, Sweden, Norway)",
+            "current_stage": "RAC & SEAC committee review (5,600+ industry comments received in consultation)",
+            "key_materials": "PTFE (high-frequency insulation / 5G), PVDF (lithium-battery binder), Fluorinert (immersion cooling), fluoroelastomer (FKM)",
+            "industry_focus": "No fluorine-free substitute with equivalent dielectric properties for semiconductor processes and high-speed transmission; industry seeks a 12-year derogation",
+            "expected_timeline": "Legislation expected 2026-2027; 18-month transition expected for consumer-electronics coatings, possible 12-year derogation for semiconductors",
+            "status": "🚨 Critical negotiation phase"
         },
         {
-            "法規體系": "歐盟 RoHS 3.0",
-            "案件名稱": "Annex II 限制物質擴大評估 (Review of Restricted Substance Candidates)",
-            "主導機構": "Oeko-Institut / 歐盟執委會環境總署 (DG ENV)",
-            "當前階段": "公眾諮詢意見彙整完畢，執委會正在起草修訂草案指令",
-            "涉及關鍵物料": "MCCP (中鏈氯化石蠟 CAS: 85681-73-8)、TBBPA (四溴雙酚A CAS: 79-94-7)、ATO (三氧化二銻 CAS: 1309-64-4)",
-            "業界抗辯焦點": "MCCP 在難燃線材外被有替代品但成本較高；TBBPA 在 FR-4 反應型基板中無自由游離物",
-            "預期禁限用時間": "預計 2026 年底公布修訂指令，給予 2 年過渡期（預估 2028 年全面禁止）",
-            "狀態燈號": "⚠️ 即將立案"
+            "framework": "EU RoHS 3.0",
+            "case_name": "Annex II restricted-substance expansion review (Review of Restricted Substance Candidates)",
+            "lead_body": "Oeko-Institut / European Commission DG ENV",
+            "current_stage": "Public consultation responses compiled; Commission drafting the amending directive",
+            "key_materials": "MCCP (medium-chain chlorinated paraffins, CAS: 85681-73-8), TBBPA (tetrabromobisphenol A, CAS: 79-94-7), ATO (antimony trioxide, CAS: 1309-64-4)",
+            "industry_focus": "Substitutes exist for MCCP outside flame-retardant cables but cost more; TBBPA is reactively bound in FR-4 substrates with no free monomer",
+            "expected_timeline": "Amending directive expected late 2026 with a 2-year transition (full restriction estimated 2028)",
+            "status": "⚠️ Proposal imminent"
         },
         {
-            "法規體系": "歐盟 RoHS 豁免",
-            "案件名稱": "Annex III 豁免條款 7(a) & 7(c)-I 到期展延評估 (RoHS Exemption Pack 22)",
-            "主導機構": "Bio IS / Fraunhofer IZM / 歐盟執委會",
-            "當前階段": "利害關係人技術諮詢報告評估中",
-            "涉及關鍵物料": "Lead (鉛 CAS: 7439-92-1) 於高溫融點焊料 (7a) 與壓電/陶瓷介電質 (7c-I)",
-            "業界抗辯焦點": "伺服器與車載高溫抗震環境下，無鉛替代合金（如 Bi-Ag）熱疲勞壽命不足",
-            "預期禁限用時間": "預計將豁免延長至 2027 年，但消費級個人電腦用量將進一步縮減容許範圍",
-            "狀態燈號": "⏳ 展延協商中"
+            "framework": "EU RoHS exemptions",
+            "case_name": "Annex III exemptions 7(a) & 7(c)-I renewal review (RoHS Exemption Pack 22)",
+            "lead_body": "Bio IS / Fraunhofer IZM / European Commission",
+            "current_stage": "Stakeholder technical consultation report under evaluation",
+            "key_materials": "Lead (CAS: 7439-92-1) in high-melting-point solder (7a) and piezoelectric/ceramic dielectrics (7c-I)",
+            "industry_focus": "Lead-free alloys (e.g. Bi-Ag) have insufficient thermal-fatigue life for server and automotive high-temperature/vibration environments",
+            "expected_timeline": "Exemptions expected to extend to 2027, with narrower allowances for consumer PCs",
+            "status": "⏳ Renewal under negotiation"
         },
         {
-            "法規體系": "美國 EPA TSCA",
-            "案件名稱": "Section 6 既有高優先化學品風險管理法規制定",
-            "主導機構": "美國環境保護署 (US EPA)",
-            "當前階段": "研擬 Proposed Rule (公聽會徵求公眾及外商意見)",
-            "涉及關鍵物料": "TCE (三氯乙烯 CAS: 79-01-6)、PCE (四氯乙烯 CAS: 127-18-4)、DecaBDE (十溴二苯醚殘留管控)",
-            "業界抗辯焦點": "電子精密清洗劑與特用溶劑的轉移緩衝期",
-            "預期禁限用時間": "預計 2026-2027 年發布 Final Rule，逐步淘汰大部分工業用途",
-            "狀態燈號": "⚠️ 嚴格列管中"
+            "framework": "US EPA TSCA",
+            "case_name": "Section 6 risk-management rulemaking for existing high-priority chemicals",
+            "lead_body": "US Environmental Protection Agency (US EPA)",
+            "current_stage": "Proposed rule in preparation (public consultation)",
+            "key_materials": "TCE (trichloroethylene, CAS: 79-01-6), PCE (tetrachloroethylene, CAS: 127-18-4), DecaBDE (residual controls)",
+            "industry_focus": "Transition periods for electronics precision-cleaning agents and specialty solvents",
+            "expected_timeline": "Final rule expected 2026-2027, phasing out most industrial uses",
+            "status": "⚠️ Under strict control"
         }
     ]
 
     for item in consultation_cases:
-        with st.expander(f"{item['狀態燈號']} 【{item['法規體系']}】{item['案件名稱']}", expanded=True):
+        with st.expander(f"{item['status']} 【{item['framework']}】{item['case_name']}", expanded=True):
             c1, c2 = st.columns([1, 1])
             with c1:
-                st.markdown(f"**主導機構**：`{item['主導機構']}`")
-                st.markdown(f"**當前審查進度**：{item['當前階段']}")
-                st.markdown(f"**涉及關鍵物料**：{item['涉及關鍵物料']}")
+                st.markdown(f"**Lead body**: `{item['lead_body']}`")
+                st.markdown(f"**Current stage**: {item['current_stage']}")
+                st.markdown(f"**Key materials**: {item['key_materials']}")
             with c2:
-                st.markdown(f"**企業發聲抗辯焦點**：{item['業界抗辯焦點']}")
-                st.markdown(f"**預計禁限用時間軸**：:red[{item['預期禁限用時間']}]")
+                st.markdown(f"**Industry response focus**: {item['industry_focus']}")
+                st.markdown(f"**Expected restriction timeline**: :red[{item['expected_timeline']}]")
 
     st.divider()
 
-    st.subheader("📈 化學物質法規生命週期各階段平均演進時程 (Regulatory Progression Timeline)")
+    st.subheader("📈 Average Duration by Regulatory Lifecycle Stage (Regulatory Progression Timeline)")
     timeline_data = [
-        {"Stage": "1. 早期提議/關注", "Duration_Months": 18, "Description": "學術界/NGO 提出健康疑慮，列入 CoRAP 評估清單"},
-        {"Stage": "2. 公聽會與意見徵詢", "Duration_Months": 12, "Description": "官方公告公聽會 (6個月)，產業公會提供替代品技術障礙數據"},
-        {"Stage": "3. 委員會審查(RAC/SEAC)", "Duration_Months": 18, "Description": "毒理評估與社會經濟效益權衡，研議是否給予豁免過渡期"},
-        {"Stage": "4. 草案通報與過渡期", "Duration_Months": 24, "Description": "WTO TBT 通報，正式公布限制草案並給予 18~36 個月換料緩衝"},
-        {"Stage": "5. 正式禁限用生效", "Duration_Months": 0, "Description": "歐盟官方公報生效，海關開始查驗，違者面臨召回與罰則"}
+        {"Stage": "1. Early proposal / concern", "Duration_Months": 18, "Description": "Academia/NGOs raise health concerns; listed in CoRAP evaluation"},
+        {"Stage": "2. Consultation & comments", "Duration_Months": 12, "Description": "Official consultation (6 months); industry associations submit substitute-barrier data"},
+        {"Stage": "3. Committee review (RAC/SEAC)", "Duration_Months": 18, "Description": "Toxicology and socio-economic assessment; derogations considered"},
+        {"Stage": "4. Draft notification & transition", "Duration_Months": 24, "Description": "WTO TBT notification; draft restriction published with 18-36 month substitution buffer"},
+        {"Stage": "5. Restriction in force", "Duration_Months": 0, "Description": "Published in the EU Official Journal; customs enforcement, recalls and penalties"}
     ]
     df_tl = pd.DataFrame(timeline_data)
     fig_tl = px.bar(
         df_tl, x="Duration_Months", y="Stage", orientation="h",
         text="Duration_Months",
-        title="國際化學法規平均演進歷時（月數）：從信號出現到正式禁用的預警時間軸",
-        labels={"Duration_Months": "平均歷時 (月)", "Stage": "管制推進階段"},
+        title="Average regulatory progression (months): from first signal to restriction in force",
+        labels={"Duration_Months": "Average duration (months)", "Stage": "Regulatory stage"},
         color="Duration_Months", color_continuous_scale="Blues_r"
     )
-    fig_tl.update_traces(texttemplate='%{text} 個月', textposition='outside')
+    fig_tl.update_traces(texttemplate='%{text} months', textposition='outside')
     st.plotly_chart(fig_tl, width="stretch")
-    st.info("💡 **合規工程師策略**：在「第 2 階段（公聽會）」與「第 3 階段（委員會審查）」是企業最關鍵的預警期！若此時發現零件含有該物質，採購端就應立刻啟動 2nd Source 驗證，絕不能等到第 4 或第 5 階段才救火。")
+    st.info("💡 **Note from compliance practice**: stages 2 (consultation) and 3 (committee review) are typically when companies still have time to qualify a second source, rather than waiting until stages 4-5.")
 
 
 # =============================================================================
-# MODULE 2: 物質禁限用時程探索性估計
+# MODULE 2: Time-to-Restriction Exploratory Estimate
 # =============================================================================
-elif menu == "⏳ 物質禁限用時程探索性估計":
-    st.header("⏳ 物質禁限用時程探索性估計 (Time-to-Restriction Forecaster)")
+elif menu == "⏳ Time-to-Restriction Estimate":
+    st.header("⏳ Time-to-Restriction Exploratory Estimate")
     st.write(
-        "輸入化學物質 CAS 編號與當前法規進程特徵，系統以 **隨機森林回歸與梯度提升分類** 等模型，"
-        "探索性估計該物質**「可能多久後面臨禁用/限制」**。這是課程 prototype 的模擬結果，未經獨立驗證，不作採購或研發決策依據。"
+        "Enter a CAS number and current regulatory-stage features. The prototype uses **random-forest regression and gradient-boosting classification** models to "
+        "produce an exploratory estimate of **how soon the substance may face restriction**. This is a coursework-prototype simulation, not independently validated, and not a basis for procurement or R&D decisions."
     )
 
     col1, col2 = st.columns([1, 2])
 
     with col1:
-        st.subheader("1. 選擇或設定化合物")
+        st.subheader("1. Select or define a compound")
         
         # Build quick selection options showing CAS prominently
         quick_options = []
@@ -258,7 +260,7 @@ elif menu == "⏳ 物質禁限用時程探索性估計":
             quick_options.append(f"{cas} | {info['substance_name']}")
         
         selected_option = st.selectbox(
-            "從法規資料庫快速載入物質 (含 CAS No)",
+            "Load a substance from the seed database (with CAS No.)",
             options=quick_options,
             index=0
         )
@@ -266,43 +268,43 @@ elif menu == "⏳ 物質禁限用時程探索性估計":
         lifecycle_data = REGULATORY_LIFECYCLE_DB.get(selected_cas, {})
         
         cas_input = st.text_input("CAS Registry Number", value=selected_cas)
-        name_input = st.text_input("物質名稱", value=lifecycle_data.get("substance_name", ""))
+        name_input = st.text_input("Substance name", value=lifecycle_data.get("substance_name", ""))
         
         # Find SMILES from SEED_CHEMICALS
         seed_item = next((item for item in SEED_CHEMICALS if item["cas"] == cas_input), None)
         smiles_default = seed_item["smiles"] if seed_item else ""
-        smiles_input = st.text_area("SMILES 分子結構式 (選填)", value=smiles_default, height=70)
+        smiles_input = st.text_area("SMILES structure (optional)", value=smiles_default, height=70)
 
-        st.subheader("2. 法規進程動態參數微調")
-        st.caption("調整目前法規態勢，觀察估計結果如何隨產業發聲與替代品變化而變更：")
+        st.subheader("2. Adjust regulatory-stage parameters")
+        st.caption("Adjust the regulatory situation and see how the exploratory estimate changes:")
         
         substitutability = st.slider(
-            "替代品成熟度 (Substitutability Index)",
+            "Substitute maturity (Substitutability Index)",
             min_value=0.0, max_value=1.0,
             value=float(lifecycle_data.get("substitutability_index", 0.5)),
             step=0.05,
-            help="0.0: 完全無替代品 (如高可靠度焊錫鉛、PTFE)；1.0: 市面已有成熟低成本替代品 (如 DOTP/DINCH 取代 DEHP)"
+            help="0.0: no substitute (e.g. lead in high-reliability solder, PTFE); 1.0: mature low-cost substitutes available (e.g. DOTP/DINCH replacing DEHP)"
         )
         
         opposition = st.slider(
-            "產業界公聽會反對聲量 (Industry Opposition)",
+            "Industry opposition in consultation (Industry Opposition)",
             min_value=0.0, max_value=1.0,
             value=float(lifecycle_data.get("industry_opposition_ratio", 0.5)),
             step=0.05,
-            help="公聽會企業意見書反對比例。高反對聲量可能迫使政府給予豁免展延"
+            help="Share of opposing industry comments in consultation. High opposition may lead to derogation extensions."
         )
         
         epeat_tier = st.selectbox(
-            "EPEAT 自願性標準納入程度",
-            options=["0 - 未提及", "1 - 僅需申報 (Bronze)", "2 - 限制使用 (Silver)", "3 - 嚴格禁用 (Gold)"],
+            "EPEAT voluntary-standard inclusion level",
+            options=["0 - Not mentioned", "1 - Disclosure only (Bronze)", "2 - Restricted use (Silver)", "3 - Strictly prohibited (Gold)"],
             index=int(lifecycle_data.get("epeat_status", 0))
         )
         epeat_status_val = int(epeat_tier.split(" - ")[0])
 
-        predict_btn = st.button("🚀 執行探索性估計", type="primary")
+        predict_btn = st.button("🚀 Run exploratory estimate", type="primary")
 
     with col2:
-        st.subheader("3. 探索性估計結果與時程推估")
+        st.subheader("3. Exploratory estimate result")
 
         # Prepare modified lifecycle payload
         run_payload = dict(lifecycle_data)
@@ -315,18 +317,18 @@ elif menu == "⏳ 物質禁限用時程探索性估計":
         # Display Key Metric Cards
         m1, m2, m3 = st.columns(3)
         m1.metric(
-            "預估距禁限用年限",
-            f"{pred_res['years_estimate']} 年",
-            delta="預警倒數",
+            "Estimated years to restriction",
+            f"{pred_res['years_estimate']} years",
+            delta="exploratory countdown",
             delta_color="inverse"
         )
         m2.metric(
-            "管制時程區間",
+            "Restriction horizon band",
             pred_res["horizon_label"].split(" ")[0],
             pred_res["horizon_en"]
         )
         m3.metric(
-            "模型輸出信心（未獨立驗證）",
+            "Model output confidence (not independently validated)",
             f"{int(pred_res['confidence'] * 100)} %"
         )
 
@@ -334,13 +336,13 @@ elif menu == "⏳ 物質禁限用時程探索性估計":
         banner_color = pred_res["horizon_color"]
         st.markdown(f"""
         <div style="background-color: {banner_color}22; border-left: 6px solid {banner_color}; padding: 14px; border-radius: 6px; margin: 15px 0;">
-            <h4 style="color: {banner_color}; margin: 0;">管制風險等級：{pred_res['horizon_label']}</h4>
-            <p style="margin: 6px 0 0 0; color: #334155; font-size: 15px;"><strong>核心因應決策</strong>：{pred_res['action_zh']}</p>
+            <h4 style="color: {banner_color}; margin: 0;">Regulatory risk band: {pred_res['horizon_label']}</h4>
+            <p style="margin: 6px 0 0 0; color: #334155; font-size: 15px;"><strong>Suggested response (exploratory)</strong>: {pred_res['action_zh']}</p>
         </div>
         """, unsafe_allow_html=True)
 
         # Probabilities bar chart
-        prob_labels = ["緊迫 (<1年)", "高危 (1~2年)", "中程 (3~5年)", "安全 (>5年)"]
+        prob_labels = ["Imminent (<1 yr)", "High (1-2 yrs)", "Medium (3-5 yrs)", "Long-term (>5 yrs)"]
         prob_values = [
             pred_res["probabilities"].get(0, 0.0),
             pred_res["probabilities"].get(1, 0.0),
@@ -349,71 +351,71 @@ elif menu == "⏳ 物質禁限用時程探索性估計":
         ]
         fig_prob = px.bar(
             x=prob_labels, y=prob_values,
-            labels={"x": "管制時間軸區間", "y": "預測機率"},
-            title="各管制時程區間之發生機率分佈",
+            labels={"x": "Horizon band", "y": "Model probability"},
+            title="Model probability by horizon band (exploratory)",
             color=prob_values,
             color_continuous_scale="Reds"
         )
         fig_prob.update_layout(yaxis=dict(range=[0, 1]), height=280)
         st.plotly_chart(fig_prob, width="stretch")
 
-        st.subheader("4. 年度行動參考（探索性）")
+        st.subheader("4. Annual action reference (exploratory)")
         c_proc, c_rd = st.columns(2)
         with c_proc:
             st.markdown(f"""
             <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px;">
-                <h5 style="color: #0f172a; margin-top: 0;">🛒 採購與供應鏈策略 (Procurement Guidance)</h5>
+                <h5 style="color: #0f172a; margin-top: 0;">🛒 Procurement & supply-chain notes (exploratory)</h5>
                 <p style="font-size: 14px; color: #334155; line-height: 1.6;">{pred_res['procurement_action_zh']}</p>
             </div>
             """, unsafe_allow_html=True)
         with c_rd:
             st.markdown(f"""
             <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px;">
-                <h5 style="color: #0f172a; margin-top: 0;">🧪 研發與工程驗證策略 (R&D / EE Guidance)</h5>
+                <h5 style="color: #0f172a; margin-top: 0;">🧪 R&D / engineering validation notes (exploratory)</h5>
                 <p style="font-size: 14px; color: #334155; line-height: 1.6;">{pred_res['rd_action_zh']}</p>
             </div>
             """, unsafe_allow_html=True)
 
-        st.markdown("#### 🔍 AI 特徵因子影響剖析 (Explainable AI Attribution)")
+        st.markdown("#### 🔍 Feature-factor notes (Explainable AI Attribution)")
         xai_notes = []
         if substitutability >= 0.7:
-            xai_notes.append("⚡ **加速因子**：市場已有成熟可行的商業替代品，官方 SEAC 審查將倾向於不給予長時間豁免，禁限用進程將加速。")
+            xai_notes.append("⚡ **Accelerating factor**: mature commercial substitutes exist, so SEAC review may be less likely to grant long derogations.")
         elif substitutability <= 0.3:
-            xai_notes.append("⏳ **延遲因子**：目前尚無同等性能的替代材料，強烈支撐業界申請 Annex 豁免或延長過渡期。")
+            xai_notes.append("⏳ **Delaying factor**: no equal-performance substitute yet, supporting industry requests for annex exemptions or longer transitions.")
 
         if opposition >= 0.6:
-            xai_notes.append("📢 **延遲因子**：公聽會產業界反對聲量高達 60% 以上，主管機關必須舉行額外工作坊或放寬過渡期。")
+            xai_notes.append("📢 **Delaying factor**: industry opposition above 60% in consultation may prompt extra workshops or longer transitions.")
 
         if epeat_status_val >= 2:
-            xai_notes.append("🏆 **加速淘汰因子**：該物質已被納入 EPEAT Silver / Gold 限制清單，即便法律尚未強制，各大 PC 品牌亦將提前啟動商業淘汰。")
+            xai_notes.append("🏆 **Accelerating phase-out factor**: the substance is in EPEAT Silver/Gold restriction lists, so PC brands may phase it out commercially before legal deadlines.")
         
         for note in xai_notes:
             st.info(note)
 
 
 # =============================================================================
-# MODULE 3: REACH 熱門議題：PFAS 全氟/多氟化合物管制專區
+# MODULE 3: PFAS Regulatory Universe
 # =============================================================================
-elif menu == "🔥 REACH 熱門議題：PFAS 管制專區":
-    st.header("🔥 REACH 熱門議題：PFAS 全氟/多氟化合物管制專區 (PFAS Regulatory Universe)")
+elif menu == "🔥 PFAS Regulatory Universe":
+    st.header("🔥 PFAS Regulatory Universe")
     st.write(
-        "歐盟 REACH 與美國 EPA 正在推動歷史上規模最大的化學品管制——**萬種 PFAS 通用全面限制案**。"
-        "本專區收錄電子業最關鍵之長鏈、短鏈與新興替代含氟化合物，**所有物質皆清楚標示 CAS No**，杜絕同族物質混淆。"
+        "EU REACH and US EPA are pursuing very large-scale PFAS controls, including the **universal PFAS restriction proposal**. "
+        "This module lists key long-chain, short-chain, and emerging fluorinated substances for electronics, **each labelled with its CAS number**."
     )
 
     pfas_df = get_pfas_universe_df()
 
     # Metrics
     pf1, pf2, pf3, pf4 = st.columns(4)
-    pf1.metric("收錄 PFAS 物質數", f"{len(pfas_df)} 種", "含長鏈與短鏈")
-    pf2.metric("已完全禁用 Legacy PFAS", "4 種", "PFOA, PFOS, PFHxS 等")
-    pf3.metric("審查中新興替代短鏈", "8 種", "GenX, PFHxA, PFBS 等")
-    pf4.metric("歐盟提案限用門檻", "25 ppb (個別) / 250 ppb (總和)", "極低微量限值")
+    pf1.metric("PFAS substances in seed data", f"{len(pfas_df)}", "Long- and short-chain")
+    pf2.metric("Legacy PFAS fully restricted", "4", "PFOA, PFOS, PFHxS, etc.")
+    pf3.metric("Emerging short-chain under review", "8", "GenX, PFHxA, PFBS, etc.")
+    pf4.metric("EU proposal thresholds", "25 ppb (individual) / 250 ppb (sum)", "Very low trace limits")
 
     st.divider()
 
-    st.subheader("1. 碳鏈長度 vs 管制歷史演進圖 (Carbon Chain Length vs Restriction Timeline)")
-    st.caption("觀察國際監管趨勢：從 2009 年起先管制 C8 長鏈（PFOA/PFOS），隨後產業界轉向 C4~C6 短鏈替代品；但自 2023 年起，短鏈與新興替代品（GenX）亦全面被納入限制審查！")
+    st.subheader("1. Carbon Chain Length vs Restriction Timeline")
+    st.caption("Trend in the seed data: C8 long-chain PFAS (PFOA/PFOS) were restricted first from 2009, industry shifted to C4-C6 short-chain substitutes, and since 2023 short-chain and emerging substitutes (GenX) have also entered restriction review.")
 
     fig_pfas = px.scatter(
         pfas_df,
@@ -424,71 +426,71 @@ elif menu == "🔥 REACH 熱門議題：PFAS 管制專區":
         hover_name="name",
         hover_data=["cas", "eu_restriction_status", "max_concentration_ppb"],
         labels={
-            "carbon_chain_length": "全氟碳鏈長度 (Carbon Chain Length, C)",
-            "restriction_year": "法規禁限用年份 (已生效或預期生效)",
-            "pfas_subclass": "PFAS 分類子項"
+            "carbon_chain_length": "Perfluorinated carbon chain length (C)",
+            "restriction_year": "Restriction year (in force or expected)",
+            "pfas_subclass": "PFAS subclass"
         },
-        title="PFAS 碳鏈長度與禁限用年代演變散佈圖 (Hover 可查看 CAS 編號與法規狀態)"
+        title="PFAS carbon chain length vs restriction year (hover for CAS number and status)"
     )
     fig_pfas.update_traces(marker=dict(line=dict(width=1, color='DarkSlateGrey')))
     fig_pfas.update_layout(height=380)
     st.plotly_chart(fig_pfas, width="stretch")
 
-    st.subheader("2. 電子業常見 PFAS 物質清查總覽表 (清楚列出 CAS No)")
+    st.subheader("2. Common electronics PFAS overview (with CAS numbers)")
     
     # Filter by subclass
-    subclasses = ["全部"] + sorted(list(pfas_df["pfas_subclass"].unique()))
-    selected_subclass = st.selectbox("依 PFAS 子類別篩選", subclasses)
+    subclasses = ["All"] + sorted(list(pfas_df["pfas_subclass"].unique()))
+    selected_subclass = st.selectbox("Filter by PFAS subclass", subclasses)
     
-    filtered_pfas = pfas_df if selected_subclass == "全部" else pfas_df[pfas_df["pfas_subclass"] == selected_subclass]
+    filtered_pfas = pfas_df if selected_subclass == "All" else pfas_df[pfas_df["pfas_subclass"] == selected_subclass]
     
     display_pfas_table = filtered_pfas[[
         "cas", "name", "carbon_chain_length", "pfas_subclass",
         "eu_restriction_status", "us_epa_status", "restriction_year", "max_concentration_ppb"
     ]].rename(columns={
-        "cas": "CAS 編號",
-        "name": "化學品全名與 CAS",
-        "carbon_chain_length": "碳鏈長 (C)",
-        "pfas_subclass": "分類子項",
-        "eu_restriction_status": "歐盟 REACH / POPs 管制狀態",
-        "us_epa_status": "美國 EPA TSCA 狀態",
-        "restriction_year": "禁限用年份",
-        "max_concentration_ppb": "濃度門檻 (ppb)"
+        "cas": "CAS No.",
+        "name": "Substance name (with CAS)",
+        "carbon_chain_length": "Chain length (C)",
+        "pfas_subclass": "Subclass",
+        "eu_restriction_status": "EU REACH / POPs status",
+        "us_epa_status": "US EPA TSCA status",
+        "restriction_year": "Restriction year",
+        "max_concentration_ppb": "Concentration threshold (ppb)"
     })
     
     st.dataframe(display_pfas_table, width="stretch")
 
-    st.subheader("3. 歐盟萬種 PFAS 通用全面限制案：電子產業 3 級過渡期架構")
+    st.subheader("3. EU universal PFAS proposal: three transition tiers for electronics")
     st.markdown("""
-    歐盟 5 國限制檔案研議的三階段過渡豁免設計，電子業合規工程師必須據此規劃物料退場時程：
-    
-    | 過渡緩衝期 | 適用電子產業範疇 | 關鍵物質 (CAS No) | 採購工程師因應策略 |
+    Three transition tiers discussed in the five-country restriction dossier (seed-data summary, not legal advice):
+
+    | Transition | Electronics scope | Key substances (CAS No.) | Example response |
     | :--- | :--- | :--- | :--- |
-    | **18 個月過渡期**<br>(無豁免，最快 2026/2027) | • 消費級 PC 外殼防指紋/防水防污塗層<br>• 一般包裝材料與電線外被表面處理 | PFHxA (CAS: 307-24-4)<br>6:2 FTOH (CAS: 647-42-7) | **立即停止導入**，強制要求供應商改採無氟矽氧烷或生物基塗層。 |
-    | **5 年豁免期**<br>(特定工業用途) | • 工業級高溫電線電纜絕緣層<br>• 電子開關零組件密封墊圈與耐化學品密封環 | PTFE (CAS: 9002-84-0)<br>FKM 氟橡膠 (CAS: 64706-30-5) | 啟動替代品打樣，評估耐熱與機械性能衰退裕度。 |
-    | **12 年豁免期**<br>(無替代高科技領域) | • 半導體光刻微影光阻劑 (Photoresist)<br>• 伺服器雙相浸沒式冷卻液 (Fluorinert) | 短鏈全氟磺酸/羧酸<br>FC-72 / HFE 系列氟化液 | 持續跟進產業界公聽會聯盟，支持供應商提供替代技術困難度報告。 |
+    | **18-month transition**<br>(no derogation, earliest 2026/2027) | • Consumer PC anti-fingerprint / water- and stain-resistant coatings<br>• General packaging and cable-jacket surface treatments | PFHxA (CAS: 307-24-4)<br>6:2 FTOH (CAS: 647-42-7) | Stop new adoption; ask suppliers for fluorine-free silicone or bio-based coatings. |
+    | **5-year derogation**<br>(specific industrial uses) | • Industrial high-temperature cable insulation<br>• Seals and gaskets in electronic switches | PTFE (CAS: 9002-84-0)<br>FKM fluoroelastomer (CAS: 64706-30-5) | Start substitute sampling; assess heat/mechanical performance margins. |
+    | **12-year derogation**<br>(high-tech uses without substitutes) | • Semiconductor photoresists<br>• Server two-phase immersion cooling fluids (Fluorinert) | Short-chain perfluorosulfonic/carboxylic acids<br>FC-72 / HFE fluorinated fluids | Follow industry consultation alliances and supplier technical-difficulty reports. |
     """)
 
 
 # =============================================================================
-# MODULE 4: EPEAT 綠色標準與採購衝擊預警
+# MODULE 4: EPEAT Standards & Impact
 # =============================================================================
-elif menu == "🏆 EPEAT 綠色標準與採購衝擊預警":
-    st.header("🏆 EPEAT 綠色標準 (Bronze/Silver/Gold) 與採購衝擊預警 (Eco-label Horizon)")
+elif menu == "🏆 EPEAT Standards & Impact":
+    st.header("🏆 EPEAT Standards (Bronze/Silver/Gold) & Impact (Eco-label Horizon)")
     st.write(
-        "品牌大廠（Dell, HP, Apple, ASUS 等）爭取全球政府與公家機關綠色標案時，**EPEAT Gold / Silver 認證**是必備門檻。"
-        "自願性環保標章的限制往往比歐盟 RoHS/REACH **提早 2 到 4 年**！本模組協助採購在選料階段就避開阻礙金級認證的「扣分地雷料」。"
+        "For brands (Dell, HP, Apple, ASUS, etc.) bidding on government green-procurement contracts, **EPEAT Gold / Silver certification** is often a requirement. "
+        "Voluntary eco-label restrictions often arrive **2-4 years earlier** than EU RoHS/REACH. This module explores which materials could block a Gold rating at material-selection time."
     )
 
     ec_df = get_epeat_criteria_df()
 
-    st.subheader("1. EPEAT 核心限制物質準則標準表 (IEEE 1680.1 / Criteria)")
+    st.subheader("1. EPEAT core restricted-substance criteria (IEEE 1680.1 / Criteria)")
     st.dataframe(ec_df, width="stretch")
 
     st.divider()
 
-    st.subheader("2. 產品 BOM 衝擊診斷：當前料件能拿到哪個 EPEAT 等級？")
-    st.caption("載入範例 BOM 進行評估，系統即時計算最高可達成等級，並標示可能的「金級阻礙物質（Gold Blockers）」：")
+    st.subheader("2. Product BOM impact check: which EPEAT tier could this BOM reach?")
+    st.caption("Loads the sample BOM, estimates the highest achievable tier, and flags possible Gold Blockers:")
 
     sample_bom = create_sample_bom()
     epeat_eval = epeat_scorer.evaluate_bom(sample_bom, EPEAT_CRITERIA_DB)
@@ -497,47 +499,47 @@ elif menu == "🏆 EPEAT 綠色標準與採購衝擊預警":
     with ep1:
         st.markdown(f"""
         <div style="background-color: #f8fafc; border: 2px solid {epeat_eval['max_tier_color']}; border-radius: 10px; padding: 20px; text-align: center;">
-            <h4 style="margin: 0; color: #475569;">目前整機最高可獲評級</h4>
+            <h4 style="margin: 0; color: #475569;">Highest achievable tier (sample BOM)</h4>
             <h1 style="color: {epeat_eval['max_tier_color']}; margin: 10px 0; font-size: 38px;">{epeat_eval['max_achievable_tier']}</h1>
-            <p style="margin: 0; color: #64748b; font-size: 13px;">受限於下方標列之關鍵管制物質超標</p>
+            <p style="margin: 0; color: #64748b; font-size: 13px;">Limited by the restricted substances listed below</p>
         </div>
         """, unsafe_allow_html=True)
 
     with ep2:
-        st.markdown("#### 🚨 阻礙產品升級至高階認證之物料項目 (Tier Blockers)")
+        st.markdown("#### 🚨 Materials blocking higher tiers (Tier Blockers)")
         gold_blockers = epeat_eval["tier_blockers"]["gold"]
         silver_blockers = epeat_eval["tier_blockers"]["silver"]
         bronze_blockers = epeat_eval["tier_blockers"]["bronze"]
 
         if gold_blockers:
-            st.error(f"🥇 **阻礙獲得 EPEAT Gold 的物質（共 {len(gold_blockers)} 項）**：\n" + "、".join(gold_blockers))
+            st.error(f"🥇 **Substances blocking EPEAT Gold ({len(gold_blockers)} items)**:\n" + ", ".join(gold_blockers))
         if silver_blockers:
-            st.warning(f"🥈 **阻礙獲得 EPEAT Silver 的物質（共 {len(silver_blockers)} 項）**：\n" + "、".join(silver_blockers))
+            st.warning(f"🥈 **Substances blocking EPEAT Silver ({len(silver_blockers)} items)**:\n" + ", ".join(silver_blockers))
         if bronze_blockers:
-            st.error(f"🥉 **阻礙獲得 EPEAT Bronze 的物質（共 {len(bronze_blockers)} 項）**：\n" + "、".join(bronze_blockers))
+            st.error(f"🥉 **Substances blocking EPEAT Bronze ({len(bronze_blockers)} items)**:\n" + ", ".join(bronze_blockers))
         if not gold_blockers:
-            st.success("🎉 恭喜！目前整機 BOM 符合所有無鹵、無氟、非鄰苯與限用重金屬規範，已達 EPEAT Gold 最高標準！")
+            st.success("🎉 The sample BOM meets the halogen-free, fluorine-free, non-phthalate, and restricted-heavy-metal criteria in this seed dataset (EPEAT Gold in this prototype check).")
 
-    st.info("💡 **採購決策錦囊**：若公司目標是出貨給歐美教育標案或政府機關（通常強制要求 EPEAT Gold），採購就必須強制替換上述阻礙清單中的材料，否則就算符合歐盟 RoHS，整機仍會被退件喪失投標資格！")
+    st.info("💡 **Context**: education and government tenders in the US/EU often require EPEAT Gold, so materials on the blocker list may need replacement even if the product already meets EU RoHS.")
 
 
 # =============================================================================
-# MODULE 5: 整機 BOM 審查與未來 5 年時空模擬
+# MODULE 5: BOM Audit & 5-Year Simulation
 # =============================================================================
-elif menu == "📋 整機 BOM 審查與未來 5 年時空模擬":
-    st.header("📋 整機 BOM 審查與未來 5 年法規風險時空模擬 (BOM Horizon Simulator)")
+elif menu == "📋 BOM Audit & 5-Year Simulation":
+    st.header("📋 BOM Audit & 5-Year Regulatory-Risk Simulation (BOM Horizon Simulator)")
     st.write(
-        "專為硬體工程師與採購主管設計：匯入整機 BOM（含 CAS No），不僅能進行當下法規審查，"
-        "更可透過**「未來 5 年時間軸穿透模擬」**，即時預覽 2026 ~ 2030 年哪一項零件會亮紅燈，探索可能的零件更換時程。"
+        "Import a product BOM (with CAS numbers) to audit it against current rules, "
+        "and explore a **5-year horizon simulation** showing which parts may turn red between 2026 and 2030."
     )
 
-    st.subheader("1. 匯入整機零組件清單 (BOM File)")
-    use_sample = st.checkbox("載入電子筆記型電腦範例 BOM (13 筆零組件含 Type-C、主機板、風扇、電池、散熱膏與塗層，皆含 CAS No)", value=True)
+    st.subheader("1. Import the product BOM (BOM File)")
+    use_sample = st.checkbox("Load the sample laptop BOM (13 parts incl. Type-C, motherboard, fan, battery, thermal paste and coatings, all with CAS numbers)", value=True)
 
     if use_sample:
         df_bom = create_sample_bom()
     else:
-        uploaded_file = st.file_uploader("上傳自訂 BOM CSV 檔案 (格式需含: Part_Number, Part_Name, Material, CAS_No, Concentration_wt_pct)", type=["csv"])
+        uploaded_file = st.file_uploader("Upload a custom BOM CSV (columns: Part_Number, Part_Name, Material, CAS_No, Concentration_wt_pct)", type=["csv"])
         if uploaded_file is not None:
             df_bom = pd.read_csv(uploaded_file)
         else:
@@ -547,8 +549,8 @@ elif menu == "📋 整機 BOM 審查與未來 5 年時空模擬":
 
     st.divider()
 
-    # --- SECTION A: 當前合規審查 ---
-    st.subheader("2. 當前法規合規審查儀表板 (Current Compliance Audit)")
+    # --- SECTION A: Current compliance audit ---
+    st.subheader("2. Current Compliance Audit")
     audited = audit_bom_table(df_bom, classifier)
 
     c1, c2, c3, c4 = st.columns(4)
@@ -557,10 +559,10 @@ elif menu == "📋 整機 BOM 審查與未來 5 年時空模擬":
     ai_risk = sum(audited["Audit_Status"].str.contains("AI PREDICTED"))
     comp = sum(audited["Audit_Status"].str.contains("COMPLIANT"))
 
-    c1.metric("❌ 當前違規超標", f"{non_comp} 件", delta="立即停用", delta_color="inverse")
-    c2.metric("⚠️ 低於門檻監控中", f"{warn} 件", delta="法規關注")
-    c3.metric("🔮 估計高風險", f"{ai_risk} 件", delta="潛在受限")
-    c4.metric("✅ 綠色合規零組件", f"{comp} 件", delta="安全採購")
+    c1.metric("❌ Currently non-compliant", f"{non_comp} items", delta="stop use", delta_color="inverse")
+    c2.metric("⚠️ Below threshold, monitoring", f"{warn} items", delta="regulatory attention")
+    c3.metric("🔮 Estimated high risk", f"{ai_risk} items", delta="potential future restriction")
+    c4.metric("✅ Compliant parts", f"{comp} items", delta="lower risk")
 
     def highlight_audit(val):
         if "NON-COMPLIANT" in str(val):
@@ -578,63 +580,63 @@ elif menu == "📋 整機 BOM 審查與未來 5 年時空模擬":
 
     st.divider()
 
-    # --- SECTION B: 未來 5 年法規風險時空模擬 ---
-    st.subheader("3. 🌟 未來 5 年法規風險時空穿透模擬 (2026 ~ 2030)")
-    st.caption("拉動年份滑桿，模擬同一張 BOM 隨著國際公聽會結束與法規生效，各零組件在未來哪一年會亮紅燈：")
+    # --- SECTION B: 5-year regulatory-risk simulation ---
+    st.subheader("3. 🌟 5-Year Regulatory-Risk Simulation (2026-2030)")
+    st.caption("Move the year slider to simulate when each part in the same BOM may turn red as consultations end and rules take effect:")
 
     horizon_sim = simulate_bom_horizon(df_bom, REGULATORY_LIFECYCLE_DB, predictor, classifier)
     timeline_dict = horizon_sim["timeline"]
 
     selected_year = st.slider(
-        "選擇模擬目標年份 (Simulated Year)",
+        "Select simulation year (Simulated Year)",
         min_value=2026, max_value=2030, value=2027, step=1
     )
 
     year_info = timeline_dict.get(selected_year, {"green": 0, "yellow": 0, "red": 0, "details": []})
     
     col_kpi1, col_kpi2, col_kpi3 = st.columns(3)
-    col_kpi1.metric(f"{selected_year} 年安全合規料件", f"{year_info['green']} 件", "綠燈安全")
-    col_kpi2.metric(f"{selected_year} 年臨近管制警示", f"{year_info['yellow']} 件", "黃燈監控", delta_color="off")
-    col_kpi3.metric(f"{selected_year} 年預期受限料件", f"{year_info['red']} 件", "紅燈禁用", delta_color="inverse")
+    col_kpi1.metric(f"Compliant parts in {selected_year}", f"{year_info['green']} items", "green")
+    col_kpi2.metric(f"Parts nearing restriction in {selected_year}", f"{year_info['yellow']} items", "yellow / monitor", delta_color="off")
+    col_kpi3.metric(f"Parts expected restricted in {selected_year}", f"{year_info['red']} items", "red / restricted", delta_color="inverse")
 
     # Stacked bar chart across 2026-2030
     sim_chart_data = []
     for y in sorted(timeline_dict.keys()):
-        sim_chart_data.append({"年份": str(y), "狀態": "綠燈 (安全)", "數量": timeline_dict[y]["green"]})
-        sim_chart_data.append({"年份": str(y), "狀態": "黃燈 (警示)", "數量": timeline_dict[y]["yellow"]})
-        sim_chart_data.append({"年份": str(y), "狀態": "紅燈 (禁用)", "數量": timeline_dict[y]["red"]})
+        sim_chart_data.append({"Year": str(y), "Status": "Green (compliant)", "Count": timeline_dict[y]["green"]})
+        sim_chart_data.append({"Year": str(y), "Status": "Yellow (warning)", "Count": timeline_dict[y]["yellow"]})
+        sim_chart_data.append({"Year": str(y), "Status": "Red (restricted)", "Count": timeline_dict[y]["red"]})
     df_sim_chart = pd.DataFrame(sim_chart_data)
 
     fig_sim = px.bar(
-        df_sim_chart, x="年份", y="數量", color="狀態",
-        title="2026 ~ 2030 年整機 BOM 合規燈號推演趨勢 (紅燈逐年遞增顯示替代料迫切性)",
-        color_discrete_map={"綠燈 (安全)": "#10b981", "黃燈 (警示)": "#f59e0b", "紅燈 (禁用)": "#ef4444"}
+        df_sim_chart, x="Year", y="Count", color="Status",
+        title="2026-2030 BOM compliance-light trend (rising red count indicates substitution urgency)",
+        color_discrete_map={"Green (compliant)": "#10b981", "Yellow (warning)": "#f59e0b", "Red (restricted)": "#ef4444"}
     )
     st.plotly_chart(fig_sim, width="stretch")
 
     # Critical transitions
-    st.markdown(f"#### 🚨 {selected_year} 年法規重大轉折與預算警示 (Key Regulatory Transitions)")
+    st.markdown(f"#### 🚨 Key Regulatory Transitions in {selected_year}")
     critical_trans = horizon_sim.get("critical_transitions", [])
     current_year_trans = [t for t in critical_trans if t.get("year") == selected_year]
     
     if current_year_trans:
         for t in current_year_trans:
-            st.error(f"⚠️ **{t['year']} 年警戒**：零組件 `{t['cas']}` ({t['name']}) 狀態轉變為 **{t['transition']}**！建議動作：{t['action']}")
+            st.error(f"⚠️ **{t['year']} alert**: part substance `{t['cas']}` ({t['name']}) changes to **{t['transition']}**. Suggested action (exploratory): {t['action']}")
     else:
-        st.success(f"{selected_year} 年無新增突發紅燈轉折項目。")
+        st.success(f"No new red-light transitions in {selected_year}.")
 
     st.divider()
 
-    # --- SECTION C: 年度採購與研發決策矩陣匯出 ---
-    st.subheader("4. 🌟 電子業工程師「年度採購與研發決策矩陣」")
-    st.caption("系統依各物質的探索性估計與優先級，產生課程展示用的參考清單，非正式決策文件：")
+    # --- SECTION C: Annual procurement & R&D reference matrix export ---
+    st.subheader("4. 🌟 Annual Procurement & R&D Reference Matrix")
+    st.caption("Reference list generated from exploratory estimates and priorities for coursework demonstration; not a formal decision document:")
 
     decision_matrix = create_annual_decision_matrix(df_bom, REGULATORY_LIFECYCLE_DB, predictor, classifier)
     st.dataframe(decision_matrix, width="stretch")
 
     csv_matrix = decision_matrix.to_csv(index=False).encode('utf-8-sig')
     st.download_button(
-        "📥 下載年度採購與研發決策矩陣報告 (CSV)",
+        "📥 Download annual procurement & R&D reference matrix (CSV)",
         data=csv_matrix,
         file_name="ChemGuard_Annual_Procurement_Decision_Matrix.csv",
         mime="text/csv"
@@ -642,76 +644,76 @@ elif menu == "📋 整機 BOM 審查與未來 5 年時空模擬":
 
 
 # =============================================================================
-# MODULE 6: 綠色環保低風險替代品推薦
+# MODULE 6: Green Alternatives
 # =============================================================================
-elif menu == "🌱 綠色環保低風險替代品推薦":
-    st.header("🌱 綠色環保低風險替代品推薦庫 (Green Alternatives Database)")
+elif menu == "🌱 Green Alternatives":
+    st.header("🌱 Green Alternatives Database")
     st.write(
-        "依據化學物質功能分類，推薦具備商業成熟度（TRL 8~9）、符合 RoHS / REACH / PFAS-free 且 AI 判定為極低風險的綠色替代料。"
-        "**所有替代品均清楚標示 CAS No**，方便採購工程師直接向供應商索取樣品與報價。"
+        "Lower-risk alternatives by substance function, with commercial maturity (TRL 8-9) and RoHS / REACH / PFAS-free positioning in the seed data. "
+        "**Each alternative is labelled with its CAS number** for supplier sampling and quotation requests."
     )
 
     target_category = st.selectbox(
-        "選擇欲替代之化學物質分類",
+        "Select the substance category to substitute",
         [
-            "鄰苯二甲酸酯類塑化劑 (DEHP, DBP, BBP 等)",
-            "鹵化阻燃劑 (DecaBDE, TBBPA, HBCDD 等)",
-            "PFAS 全氟/多氟防水抗油表面塗層 (PFOA, PFHxA 等)",
-            "含鉛焊接與高溫焊料 (Lead Pb in Solder)"
+            "Phthalate plasticizers (DEHP, DBP, BBP, etc.)",
+            "Halogenated flame retardants (DecaBDE, TBBPA, HBCDD, etc.)",
+            "PFAS water/oil-repellent coatings (PFOA, PFHxA, etc.)",
+            "Lead solder & high-temperature solder (Lead Pb in Solder)"
         ]
     )
 
-    if "塑化劑" in target_category:
-        st.subheader("💡 鄰苯類塑化劑之綠色安全替代方案 (Non-Phthalate Plasticizers)")
+    if "plasticizers" in target_category:
+        st.subheader("💡 Non-Phthalate Plasticizers")
         alt_data = [
-            {"CAS 編號": "6422-86-2", "名稱": "DOTP (對苯二甲酸二辛酯)", "環保優勢": "非鄰苯二甲酸酯、無生殖毒性、無內分泌干擾，已獲歐盟與醫療級認可", "AI 風險評分": "12 / 100", "商業成熟度": "成熟商用首選 (TRL 9)", "採購單價比較": "與 DEHP 相當 (+3% 以內)"},
-            {"CAS 編號": "166412-78-8", "名稱": "DINCH (環己烷二羧酸二異壬酯)", "環保優勢": "食品接觸級與玩具級安全塑化劑，耐低溫衝擊性佳", "AI 風險評分": "15 / 100", "商業成熟度": "成熟商用 (TRL 9)", "採購單價比較": "略高 (+10% ~ 15%)"},
-            {"CAS 編號": "77-90-7", "名稱": "ATBC (乙醯基檸檬酸三丁酯)", "環保優勢": "天然生物基來源、完全生物降解、極低毒性", "AI 風險評分": "8 / 100", "商業成熟度": "特用成熟 (TRL 8)", "採購單價比較": "高階特用 (+25%)"}
+            {"CAS No.": "6422-86-2", "Name": "DOTP (dioctyl terephthalate)", "Environmental advantage": "Non-phthalate, no reproductive toxicity or endocrine disruption; recognised in EU and medical-grade uses", "Model risk score": "12 / 100", "Commercial maturity": "Mature commercial first choice (TRL 9)", "Price comparison": "Comparable to DEHP (within +3%)"},
+            {"CAS No.": "166412-78-8", "Name": "DINCH (diisononyl cyclohexane-1,2-dicarboxylate)", "Environmental advantage": "Food-contact and toy-grade plasticizer with good low-temperature impact resistance", "Model risk score": "15 / 100", "Commercial maturity": "Mature commercial (TRL 9)", "Price comparison": "Slightly higher (+10% to 15%)"},
+            {"CAS No.": "77-90-7", "Name": "ATBC (acetyl tributyl citrate)", "Environmental advantage": "Bio-based, fully biodegradable, very low toxicity", "Model risk score": "8 / 100", "Commercial maturity": "Specialty mature (TRL 8)", "Price comparison": "Premium specialty (+25%)"}
         ]
         st.dataframe(pd.DataFrame(alt_data), width="stretch")
 
-    elif "阻燃劑" in target_category:
-        st.subheader("💡 溴化/氯化阻燃劑之無鹵綠色替代方案 (Halogen-Free Flame Retardants)")
+    elif "flame retardants" in target_category:
+        st.subheader("💡 Halogen-Free Flame Retardants")
         alt_data = [
-            {"CAS 編號": "225789-38-8", "名稱": "AlPi (二乙基次膦酸鋁)", "環保優勢": "無鹵阻燃首選，高熱穩定性，完全適用於高溫無鉛迴焊製程", "AI 風險評分": "18 / 100", "商業成熟度": "電子主流 (TRL 9)", "採購單價比較": "主流市場已量產"},
-            {"CAS 編號": "68333-79-9", "名稱": "APP (聚磷酸銨)", "環保優勢": "膨脹型無鹵阻燃，燃燒時低煙無毒性氣體釋放", "AI 風險評分": "10 / 100", "商業成熟度": "成熟商用 (TRL 9)", "採購單價比較": "成本經濟"},
-            {"CAS 編號": "21645-51-2", "名稱": "ATH (氫氧化鋁)", "環保優勢": "天然礦物基阻燃劑，受熱分解釋放水份冷卻，零環境負擔", "AI 風險評分": "5 / 100", "商業成熟度": "超大規模商用 (TRL 9)", "採購單價比較": "極具成本優勢"}
+            {"CAS No.": "225789-38-8", "Name": "AlPi (aluminium diethylphosphinate)", "Environmental advantage": "Halogen-free flame-retardant option with high thermal stability for lead-free reflow", "Model risk score": "18 / 100", "Commercial maturity": "Electronics mainstream (TRL 9)", "Price comparison": "In mainstream mass production"},
+            {"CAS No.": "68333-79-9", "Name": "APP (ammonium polyphosphate)", "Environmental advantage": "Intumescent halogen-free flame retardant; low smoke, no toxic gas release", "Model risk score": "10 / 100", "Commercial maturity": "Mature commercial (TRL 9)", "Price comparison": "Cost-effective"},
+            {"CAS No.": "21645-51-2", "Name": "ATH (aluminium hydroxide)", "Environmental advantage": "Mineral-based flame retardant; releases water on heating for cooling", "Model risk score": "5 / 100", "Commercial maturity": "Very large-scale commercial (TRL 9)", "Price comparison": "Strong cost advantage"}
         ]
         st.dataframe(pd.DataFrame(alt_data), width="stretch")
 
     elif "PFAS" in target_category:
-        st.subheader("💡 PFAS 全氟塗層之無氟綠色替代方案 (Non-PFAS Water/Oil Repellents)")
+        st.subheader("💡 Non-PFAS Water/Oil Repellents")
         alt_data = [
-            {"CAS 編號": "Polymer Mixture", "名稱": "聚矽氧烷低表面能塗層 (Silicone-based)", "環保優勢": "完全零含氟化物 (Zero Fluorine)，杜絕永久化學品殘留，疏水性極佳", "AI 風險評分": "18 / 100", "商業成熟度": "主流替代 (TRL 8)", "採購單價比較": "平價，多數塗裝線可直上"},
-            {"CAS 編號": "Proprietary Resin", "名稱": "烷基/烴基高分子奈米塗層 (Hydrocarbon-based)", "環保優勢": "易生物降解，無生物累積性，滿足 EPEAT Gold 嚴格規範", "AI 風險評分": "15 / 100", "商業成熟度": "新興商用 (TRL 8)", "採購單價比較": "略高 (+10%)"}
+            {"CAS No.": "Polymer Mixture", "Name": "Silicone-based low-surface-energy coating", "Environmental advantage": "Zero fluorine, no forever-chemical residue, excellent hydrophobicity", "Model risk score": "18 / 100", "Commercial maturity": "Mainstream alternative (TRL 8)", "Price comparison": "Affordable; works on most coating lines"},
+            {"CAS No.": "Proprietary Resin", "Name": "Hydrocarbon-based polymer nano-coating", "Environmental advantage": "Biodegradable, non-bioaccumulative, meets strict EPEAT Gold criteria", "Model risk score": "15 / 100", "Commercial maturity": "Emerging commercial (TRL 8)", "Price comparison": "Slightly higher (+10%)"}
         ]
         st.dataframe(pd.DataFrame(alt_data), width="stretch")
 
     else:
-        st.subheader("💡 含鉛銲錫與高溫銲料之綠色無鉛方案 (Lead-Free Solder Alloys)")
+        st.subheader("💡 Lead-Free Solder Alloys")
         alt_data = [
-            {"CAS 編號": "7440-31-5 (Sn)", "名稱": "SAC305 (Sn96.5 Ag3.0 Cu0.5)", "環保優勢": "全球電子組裝無鉛主流基準，熔點約 217°C，已完全符合 RoHS", "AI 風險評分": "5 / 100", "商業成熟度": "全球工業標準 (TRL 9)", "採購單價比較": "標準基準"},
-            {"CAS 編號": "7440-69-9 (Bi)", "名稱": "Sn-Bi 低溫共晶銲錫 (Sn42 Bi58)", "環保優勢": "熔點僅 138°C，節省迴焊爐能耗 40%，符合 ESG 低碳製造與 RoHS", "AI 風險評分": "8 / 100", "商業成熟度": "筆電大廠量產導入 (TRL 9)", "採購單價比較": "因節能抵銷材料成本"}
+            {"CAS No.": "7440-31-5 (Sn)", "Name": "SAC305 (Sn96.5 Ag3.0 Cu0.5)", "Environmental advantage": "Global lead-free electronics assembly baseline, melting point about 217°C, RoHS compliant", "Model risk score": "5 / 100", "Commercial maturity": "Global industry standard (TRL 9)", "Price comparison": "Standard baseline"},
+            {"CAS No.": "7440-69-9 (Bi)", "Name": "Sn-Bi low-temperature eutectic solder (Sn42 Bi58)", "Environmental advantage": "Melting point only 138°C, about 40% lower reflow energy, RoHS compliant", "Model risk score": "8 / 100", "Commercial maturity": "In mass production at laptop makers (TRL 9)", "Price comparison": "Energy savings offset material cost"}
         ]
         st.dataframe(pd.DataFrame(alt_data), width="stretch")
 
 
 # =============================================================================
-# MODULE 7: 模型特徵與系統技術架構
+# MODULE 7: Model Features & Architecture
 # =============================================================================
-elif menu == "📊 模型特徵與系統技術架構":
-    st.header("📊 模型架構、特徵重要性與技術解析 (Technical Architecture & XAI)")
+elif menu == "📊 Model Features & Architecture":
+    st.header("📊 Model Architecture, Feature Importance & Technical Notes (Technical Architecture & XAI)")
     st.write(
-        "展示 ChemGuard-AI 2.0 的雙核心機器學習架構：結合 **微觀分子理化特徵（QSAR）** 與 **宏觀法規生命週期特徵（Lifecycle Dynamics）**，"
-        "並呈現符合國立臺北商業大學實務專題初審規範（v26）之系統架構圖與單元測試成果。"
+        "Shows the ChemGuard-AI 2.0 two-model architecture: **molecular physicochemical features (QSAR)** plus **regulatory lifecycle features (Lifecycle Dynamics)**, "
+        "with the system architecture diagram and unit-test summary from the coursework prototype."
     )
 
     t1, t2 = st.columns(2)
 
     with t1:
-        st.subheader("1. 機器學習雙模型特徵重要度排序")
+        st.subheader("1. Feature importance of the two models")
         
-        tab_a, tab_b = st.tabs(["法規時程模型 (生命週期)", "分子風險模型 (QSAR)"])
+        tab_a, tab_b = st.tabs(["Regulatory timeline model (lifecycle)", "Molecular risk model (QSAR)"])
         
         with tab_a:
             lc_importance = predictor.feature_importance
@@ -721,13 +723,13 @@ elif menu == "📊 模型特徵與系統技術架構":
                 ]).sort_values(by="Importance", ascending=True)
                 fig_lc = px.bar(
                     df_imp_lc, x="Importance", y="Feature", orientation="h",
-                    title="Gradient Boosting: 法規生命週期特徵重要度",
+                    title="Gradient Boosting: regulatory lifecycle feature importance",
                     color="Importance", color_continuous_scale="Purples"
                 )
                 st.plotly_chart(fig_lc, width="stretch")
-                st.caption("解析：當前管制階段 (current_stage)、替代品成熟度 (substitutability) 與 EPEAT 狀態是決定物質何時被禁限用的前三大關鍵驅動因子！")
+                st.caption("Note: current stage, substitutability, and EPEAT status are the top three drivers in this seed-data model.")
             else:
-                st.info("模型載入中...")
+                st.info("Model loading...")
                 
         with tab_b:
             qsar_importance = classifier.feature_importance
@@ -737,39 +739,39 @@ elif menu == "📊 模型特徵與系統技術架構":
                 ]).sort_values(by="Importance", ascending=True)
                 fig_qsar = px.bar(
                     df_imp_qsar, x="Importance", y="Feature", orientation="h",
-                    title="Random Forest: 分子理化指紋特徵重要度",
+                    title="Random Forest: molecular feature importance",
                     color="Importance", color_continuous_scale="Viridis"
                 )
                 st.plotly_chart(fig_qsar, width="stretch")
-                st.caption("解析：氟原子數 (NumFluorine) 與總鹵素數 (NumHalogens) 是預測 PFAS 與鹵化阻燃劑列管的核心指標。")
+                st.caption("Note: fluorine count (NumFluorine) and total halogen count (NumHalogens) are core indicators for PFAS and halogenated flame retardants in this model.")
 
     with t2:
-        st.subheader("2. 系統端到端架構圖 (初審規格)")
+        st.subheader("2. End-to-end system architecture diagram")
         st.markdown("""
         ```mermaid
         flowchart TD
-            subgraph DataLayer["資料與情報層"]
-                D1[(ECHA / EPA 公聽會資料庫)]
-                D2[(RoHS 豁免展延歷史紀錄)]
-                D3[(EPEAT Gold/Silver 準則)]
-                D4[(PFAS 萬種清單含 CAS No)]
+            subgraph DataLayer["Data & intelligence layer"]
+                D1[(ECHA / EPA consultation seed data)]
+                D2[(RoHS exemption history)]
+                D3[(EPEAT Gold/Silver criteria)]
+                D4[(PFAS list with CAS numbers)]
             end
 
-            subgraph MLEngine["機器學習雙核心引擎"]
-                M1[RDKit 理化特徵萃取] --> ML1[Random Forest 分子風險分類]
-                D1 & D2 & D3 --> FE[生命週期特徵工程]
-                FE --> ML2[GBDT & RF 禁限用時程估計]
-                D3 --> M3[EPEAT 評級影響計分器]
+            subgraph MLEngine["Two-model ML engine"]
+                M1[RDKit feature extraction] --> ML1[Random Forest molecular risk classification]
+                D1 & D2 & D3 --> FE[Lifecycle feature engineering]
+                FE --> ML2[GBDT & RF time-to-restriction estimate]
+                D3 --> M3[EPEAT tier impact scorer]
             end
 
-            subgraph ActionLayer["工程師決策輸出層"]
-                ML2 --> R1[預估剩餘禁限用年限]
-                ML2 --> R2[採購與研發年度行動矩陣]
-                M3 --> R3[EPEAT 金級阻礙物質診斷]
-                ML1 & ML2 --> R4[整機 BOM 5 年時空模擬]
+            subgraph ActionLayer["Exploratory output layer"]
+                ML2 --> R1[Estimated years to restriction]
+                ML2 --> R2[Annual procurement & R&D reference matrix]
+                M3 --> R3[EPEAT Gold blocker check]
+                ML1 & ML2 --> R4[Product BOM 5-year simulation]
             end
 
             DataLayer --> MLEngine --> ActionLayer
         ```
         """)
-        st.success("本專案包含 9 項單元測試（涵蓋特徵提取、分類器、時程預估、EPEAT 計分與 BOM 模擬）。")
+        st.success("This prototype includes 9 unit tests (feature extraction, classifier, timeline estimate, EPEAT scoring, and BOM simulation).")
