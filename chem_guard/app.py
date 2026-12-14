@@ -268,12 +268,19 @@ elif menu == "⏳ Time-to-Restriction Estimate":
         lifecycle_data = REGULATORY_LIFECYCLE_DB.get(selected_cas, {})
         
         cas_input = st.text_input("CAS Registry Number", value=selected_cas, key=f"cas_input_{selected_cas}")
-        name_input = st.text_input("Substance name", value=lifecycle_data.get("substance_name", ""), key=f"name_input_{selected_cas}")
+
+        # Typing a CAS number that exists in the seed database also loads
+        # that substance, not only choosing it from the dropdown above.
+        effective_cas = cas_input.strip() if cas_input.strip() in REGULATORY_LIFECYCLE_DB else selected_cas
+        if effective_cas != selected_cas:
+            lifecycle_data = REGULATORY_LIFECYCLE_DB.get(effective_cas, {})
+
+        name_input = st.text_input("Substance name", value=lifecycle_data.get("substance_name", ""), key=f"name_input_{effective_cas}")
         
         # Find SMILES from SEED_CHEMICALS
-        seed_item = next((item for item in SEED_CHEMICALS if item["cas"] == cas_input), None)
+        seed_item = next((item for item in SEED_CHEMICALS if item["cas"] == effective_cas), None)
         smiles_default = seed_item["smiles"] if seed_item else ""
-        smiles_input = st.text_area("SMILES structure (optional)", value=smiles_default, height=70, key=f"smiles_input_{selected_cas}")
+        smiles_input = st.text_area("SMILES structure (optional)", value=smiles_default, height=70, key=f"smiles_input_{effective_cas}")
 
         st.subheader("2. Adjust regulatory-stage parameters")
         st.caption("Adjust the regulatory situation and see how the exploratory estimate changes:")
@@ -282,7 +289,7 @@ elif menu == "⏳ Time-to-Restriction Estimate":
             "Substitute maturity (Substitutability Index)",
             min_value=0.0, max_value=1.0,
             value=float(lifecycle_data.get("substitutability_index", 0.5)),
-            step=0.05, key=f"substitutability_{selected_cas}",
+            step=0.05, key=f"substitutability_{effective_cas}",
             help="0.0: no substitute (e.g. lead in high-reliability solder, PTFE); 1.0: mature low-cost substitutes available (e.g. DOTP/DINCH replacing DEHP)"
         )
         
@@ -290,7 +297,7 @@ elif menu == "⏳ Time-to-Restriction Estimate":
             "Industry opposition in consultation (Industry Opposition)",
             min_value=0.0, max_value=1.0,
             value=float(lifecycle_data.get("industry_opposition_ratio", 0.5)),
-            step=0.05, key=f"opposition_{selected_cas}",
+            step=0.05, key=f"opposition_{effective_cas}",
             help="Share of opposing industry comments in consultation. High opposition may lead to derogation extensions."
         )
         
@@ -298,7 +305,7 @@ elif menu == "⏳ Time-to-Restriction Estimate":
             "EPEAT voluntary-standard inclusion level",
             options=["0 - Not mentioned", "1 - Disclosure only (Bronze)", "2 - Restricted use (Silver)", "3 - Strictly prohibited (Gold)"],
             index=int(lifecycle_data.get("epeat_status", 0)),
-            key=f"epeat_tier_{selected_cas}"
+            key=f"epeat_tier_{effective_cas}"
         )
         epeat_status_val = int(epeat_tier.split(" - ")[0])
 
